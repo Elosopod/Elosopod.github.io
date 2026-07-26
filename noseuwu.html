@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Masiel</title>
+    <!-- Fuentes desde Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Fondo negro absoluto sin desbordamientos */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #000000;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- PANTALLA PRINCIPAL: CORAZÓN Y BOTÓN --- */
+        #pantalla-principal {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            z-index: 10;
+        }
+
+        /* Contenedor del corazón geométrico */
+        .contenedor-corazon {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: latidoSeguro 1.2s infinite ease-in-out;
+        }
+
+        /* Silueta clásica de corazón GIGANTE */
+        .corazon-grafico {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            background-color: #ff66a3;
+            transform: rotate(-45deg);
+            top: 110px;
+            box-shadow: 0 0 40px rgba(255, 102, 163, 0.7);
+        }
+
+        .corazon-grafico::before {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            background-color: #ff66a3;
+            border-radius: 50%;
+            top: -120px;
+            left: 0;
+        }
+
+        .corazon-grafico::after {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            background-color: #ff66a3;
+            border-radius: 50%;
+            top: 0;
+            left: 120px;
+        }
+
+        /* Caja de texto independiente y plana */
+        .caja-texto {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            z-index: 20;
+        }
+
+        /* Texto grande y nítido */
+        .texto {
+            font-family: 'Dancing Script', cursive;
+            font-size: 46px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Botón del Regalo Secreto */
+        .boton-secreto {
+            margin-top: 20px;
+            padding: 14px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #ff66a3;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 102, 163, 0.5);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            -webkit-tap-highlight-color: transparent; /* Optimización táctil móvil */
+        }
+
+        .boton-secreto:hover {
+            background-color: #ff3385;
+            box-shadow: 0 0 30px rgba(255, 51, 133, 0.8);
+            transform: scale(1.05);
+        }
+
+        /* --- PANTALLA SECRETA: LA CARTA DE AMOR --- */
+        #pantalla-carta {
+            position: absolute;
+            display: none; /* Oculta al inicio */
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 230, 235, 0.12); /* Fondo rosa ultra translúcido */
+            backdrop-filter: blur(10px); /* Efecto vidrio esmerilado elegante */
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 0 40px rgba(255, 102, 163, 0.3);
+            z-index: 30;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            text-align: center;
+            box-sizing: border-box;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* Título de la carta */
+        .titulo-carta {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: #ff66a3;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 102, 163, 0.4);
+        }
+
+        /* Cuerpo del texto de la carta */
+        .contenido-carta {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #ffffff;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        /* Firma final de la carta */
+        .firma-carta {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            color: #ff66a3;
+            text-shadow: 0 0 10px rgba(255, 102, 163, 0.3);
+        }
+
+        /* --- CAPA DE ANIMACIÓN OPTIMIZADA (Estrellas y corazones) --- */
+        .particula-flotante {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0;
+            animation: subidaLigera 7s infinite linear;
+            z-index: 1;
+            user-select: none;
+        }
+
+        .estrella { color: #b333ff; }
+        .corazon-mini { color: #ff66a3; }
+
+        /* Distribución por la pantalla */
+        .p1  { font-size: 16px; left: 8%;  animation-delay: 0s;   animation-duration: 6s; }
+        .p2  { font-size: 28px; left: 15%; animation-delay: 2s;   animation-duration: 8s; } 
+        .p3  { font-size: 20px; left: 23%; animation-delay: 4.5s; animation-duration: 7s; } 
+        .p4  { font-size: 14px; left: 32%; animation-delay: 1.2s; animation-duration: 5.5s; }  
+        .p5  { font-size: 24px; left: 45%; animation-delay: 3.5s; animation-duration: 7.5s; } 
+        .p6  { font-size: 18px; left: 55%; animation-delay: 0.8s; animation-duration: 6.5s; }
+        .p7  { font-size: 32px; left: 64%; animation-delay: 2.7s; animation-duration: 8.5s; } 
+        .p8  { font-size: 15px; left: 73%; animation-delay: 5s;   animation-duration: 6.2s; }
+        .p9  { font-size: 26px; left: 82%; animation-delay: 1.8s; animation-duration: 7.2s; } 
+        .p10 { font-size: 16px; left: 90%; animation-delay: 3.9s; animation-duration: 5.8s; } 
+        .p11 { font-size: 22px; left: 38%; animation-delay: 5.8s; animation-duration: 7.8s; }
+        .p12 { font-size: 20px; left: 78%; animation-delay: 0.3s; animation-duration: 6.9s; }
+
+        @keyframes subidaLigera {
+            0% { transform: translateY(0); opacity: 0; }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.7; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        @keyframes latidoSeguro {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.08); }
+            60% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lluvia optimizada de fondo -->
+    <div class="particula-flotante estrella p1">✦</div>
+    <div class="particula-flotante corazon-mini p2">❤</div>
+    <div class="particula-flotante estrella p3">✦</div>
+    <div class="particula-flotante corazon-mini p4">❤</div>
+    <div class="particula-flotante estrella p5">✦</div>
+    <div class="particula-flotante corazon-mini p6">❤</div>
+    <div class="particula-flotante estrella p7">✦</div>
+    <div class="particula-flotante corazon-mini p8">❤</div>
+    <div class="particula-flotante estrella p9">✦</div>
+    <div class="particula-flotante corazon-mini p10">❤</div>
+    <div class="particula-flotante estrella p11">✦</div>
+    <div class="particula-flotante corazon-mini p12">❤</div>
+
+    <!-- PANTALLA PRINCIPAL -->
+    <div id="pantalla-principal">
+        <div class="contenedor-corazon">
+            <div class="corazon-grafico"></div>
+            <div class="caja-texto">
+                <div class="texto">Te Amo Mucho Masiel</div>
+            </div>
+        </div>
+        <!-- Botón interactivo directo sin dependencias externas -->
+        <button class="boton-secreto" onclick="
+            var principal = document.getElementById('pantalla-principal');
+            var carta = document.getElementById('pantalla-carta');
+            principal.style.opacity = '0';
+            principal.style.transform = 'scale(0.8)';
+            setTimeout(function() {
+                principal.style.display = 'none';
+                carta.style.display = 'block';
+                setTimeout(function() {
+                    carta.style.opacity = '1';
+                    carta.style.transform = 'scale(1)';
+                }, 50);
+            }, 600);
+        ">Abrir Regalo Secreto 🎁</button>
+    </div>
+
+    <!-- PANTALLA DE LA CARTA -->
+    <div id="pantalla-carta">
+        <div class="titulo-carta">Masiel..</div>
+        <div class="contenido-carta">
+            quiero decir que no dejo de pensar en ti ni un solo momento, cada instante a tu lado está lleno de magia y felicidad. conocerte y compartir la vida contigo desde hace meses ha sido algo increíble, y a lo largo del tiempo me llegue a enamorar mucho de ti, no podría decir cuanto porque no crea que halla cantidad que define lo enamorado que estoy de ti, no puedo dejar de verte, no puedo creer que existan algo tan hermoso y me siento muy conmovido. Gracias por tu sonrisa, por tu apoyo y por todo tu amor
+        </div>
+        <div class="firma-carta">te amo mucho mi amor ❤</div>
+    </div>
+
+</body>
+</html>
